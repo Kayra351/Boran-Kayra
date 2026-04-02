@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Boran & Kayra — SEO, Webdesign und KI-Lösungen für dein Unternehmen.">
+  <title>Boran & Kayra — Digital Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════
+   DESIGN TOKENS
+══════════════════════════════════════════════════════ */
+:root {
+  --c-dark:       #0d0e13;
+  --c-mid:        #1a1c24;
+  --c-white:      #ffffff;
+  --c-off-white:  #f8f8f8;
+  --c-light-grey: #e4e0db;
+  --c-sand:       #e0ccbb;
+  --c-sand-60:    hsla(28,37%,81%,.6);
+  --c-dark-60:    rgba(13,14,19,.6);
+  --c-dark-40:    rgba(13,14,19,.4);
+  --c-accent:     #c8a882;
+  --font:         'Space Grotesk', sans-serif;
+  /* fluid type – mobile first */
+  --t-h0:  25.6vw; --lh-h0: 25.6vw; --ls-h0: -1.2vw;
+  --t-h1:  16vw;   --lh-h1: 16vw;   --ls-h1: -0.4vw;
+  --t-h2:  7.73vw; --lh-h2: 9.07vw;
+  --t-h4:  4.8vw;  --lh-h4: 6.4vw;
+  --t-p:   3.73vw; --lh-p:  5.6vw;
+  --t-sm:  3.73vw; --lh-sm: 3.73vw;
+  --t-cta: 4.27vw; --lh-cta:4.27vw;
+}
+@media(min-width:601px){
+  :root {
+    --t-h0:  17.36vw; --lh-h0:15.69vw; --ls-h0:-0.8vw;
+    --t-h1:  10vw;    --lh-h1:10vw;    --ls-h1:-0.35vw;
+    --t-h2:  3.61vw;  --lh-h2:4.44vw;
+    --t-h4:  1.67vw;  --lh-h4:2.22vw;
+    --t-p:   1.11vw;  --lh-p: 1.67vw;
+    --t-sm:  0.97vw;  --lh-sm:0.97vw;
+    --t-cta: 1.11vw;  --lh-cta:1.11vw;
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   RESET
+══════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box}
+*{-webkit-tap-highlight-color:transparent}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scrollbar-width:none}
+html::-webkit-scrollbar{width:0}
+body{margin:0;font-family:var(--font);background:var(--c-white);color:var(--c-dark);overscroll-behavior:none}
+h1,h2,h3,h4,h5,h6{margin:0;font-weight:300}
+p,ul,ol,li,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;user-select:none;pointer-events:none}
+button{appearance:none;background:none;border:0;font:inherit;cursor:pointer;padding:0;margin:0}
+section{position:relative;margin-top:-1px}
+footer{position:relative}
+
+/* ══════════════════════════════════════════════════════
+   UTILITIES
+══════════════════════════════════════════════════════ */
+.container{margin:0 8vw}
+@media(min-width:601px){.container{margin:0 8.33vw}}
+.title-mask{overflow:hidden}
+.title-line{display:block;transform-origin:top left}
+
+/* ══════════════════════════════════════════════════════
+   PRELOADER
+══════════════════════════════════════════════════════ */
+.preloader{
+  position:fixed;inset:0;z-index:200;
+  background:var(--c-dark);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .6s ease .3s, visibility .6s ease .3s;
+}
+.preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+.preloader-logo{font-size:clamp(28px,4vw,56px);font-weight:300;color:var(--c-sand);letter-spacing:-.02em}
+.preloader-bar{position:absolute;bottom:0;left:0;height:2px;background:var(--c-sand);width:100%;transform:scaleX(0);transform-origin:left center;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+
+/* ══════════════════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════════════════ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:5vw 8vw;
+  pointer-events:none;
+}
+@media(min-width:601px){.nav{padding:2.2vw 3.47vw}}
+
+.nav-logo{
+  pointer-events:all;
+  font-size:clamp(14px,1.1vw,17px);font-weight:400;
+  letter-spacing:-.02em;color:var(--c-white);
+  transition:color .4s, opacity .5s ease, transform .5s ease;
+  white-space:nowrap;
+}
+.nav.dark .nav-logo{color:var(--c-dark)}
+.nav-logo.scrolled{opacity:0;transform:translateY(-6px);pointer-events:none}
+
+/* desktop links */
+.nav-links{display:none}
+@media(min-width:601px){
+  .nav-links{
+    display:flex;gap:2.08vw;align-items:center;
+    pointer-events:all;
+  }
+}
+.nav-link{
+  font-size:clamp(12px,.97vw,15px);font-weight:300;
+  color:var(--c-white);position:relative;
+  transition:color .4s;white-space:nowrap;
+}
+.nav.dark .nav-link{color:var(--c-dark)}
+.nav-link::after{
+  content:'';position:absolute;bottom:-2px;left:0;
+  width:100%;height:1px;background:currentColor;
+  transform:scaleX(0);transform-origin:right;
+  transition:transform .5s cubic-bezier(1,0,0,1);
+}
+.nav-link:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* mobile hamburger */
+.nav-burger{
+  display:block;pointer-events:all;
+  font-size:clamp(13px,3.73vw,16px);font-weight:300;
+  color:var(--c-white);transition:color .4s;
+}
+.nav.dark .nav-burger{color:var(--c-dark)}
+@media(min-width:601px){.nav-burger{display:none}}
+
+/* ══════════════════════════════════════════════════════
+   MOBILE MENU  – visibility trick: never bleeds through
+══════════════════════════════════════════════════════ */
+.mob-menu{
+  position:fixed;top:0;left:0;right:0;height:100vh;z-index:99;
+  background:var(--c-dark);
+  display:flex;flex-direction:column;
+  padding:8vw;
+  /* hidden state */
+  visibility:hidden;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(-16px);
+  transition:opacity .4s ease, visibility .4s ease, transform .4s ease;
+}
+.mob-menu.open{
+  visibility:visible;opacity:1;
+  pointer-events:all;transform:translateY(0);
+}
+@media(min-width:601px){.mob-menu{display:none!important}}
+
+.mob-close{
+  align-self:flex-end;
+  font-size:var(--t-sm);font-weight:300;
+  color:var(--c-sand);margin-bottom:12vw;
+}
+.mob-links{display:flex;flex-direction:column;gap:6vw}
+.mob-link{
+  font-size:clamp(32px,8vw,56px);font-weight:300;
+  color:var(--c-light-grey);letter-spacing:-.02em;
+}
+
+/* ══════════════════════════════════════════════════════
+   CURSOR  (desktop)
+   Two-element design: outer zero-size anchor handles position via rAF
+   transform (no transition interference), inner dot handles scale via
+   CSS transition — compositor-only, zero layout cost on hover.
+══════════════════════════════════════════════════════ */
+.cursor{display:none}
+@media(min-width:601px){
+  *{cursor:none!important}
+
+  /* Outer: zero-size position anchor — JS writes transform only */
+  .cursor{
+    display:block;position:fixed;top:0;left:0;z-index:999;
+    width:0;height:0;pointer-events:none;
+    will-change:transform; /* promote to own GPU layer */
+  }
+  /* Inner: handles visual size via scale() — no width/height layout cost */
+  .cursor-dot{
+    position:absolute;
+    width:36px;height:36px;border-radius:50%;
+    background:var(--c-sand);
+    /* centered on anchor point */
+    transform:translate(-50%,-50%) scale(0.278);
+    transition:transform .25s cubic-bezier(.4,0,.2,1),
+               opacity    .25s ease;
+    mix-blend-mode:difference;
+  }
+  .cursor.big .cursor-dot{
+    transform:translate(-50%,-50%) scale(1);
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════════════ */
+.hero{
+  position:relative;overflow:hidden;
+  min-height:100vh;
+  background:var(--c-dark);
+  color:var(--c-white);
+}
+
+/* ── BackgroundPaths SVG layer ── */
+.hero-paths{
+  position:absolute;inset:0;z-index:0;
+  overflow:hidden;pointer-events:none;
+}
+.hero-paths svg{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  overflow:visible;
+}
+/* A 40%-length stroke segment travels the full path length, fading in/out.
+   stroke-dasharray is set per-element in JS as "0.4 0.6"
+   dashoffset goes 0 → -1 (one full path length) on a linear loop. */
+@keyframes bgPathFlow{
+  0%  {stroke-dashoffset: 0.4; opacity:.15}
+  20% {opacity:.70}
+  80% {opacity:.65}
+  100%{stroke-dashoffset:-0.6; opacity:.15}
+}
+
+.hero-grain{
+  position:absolute;inset:0;z-index:2;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  opacity:.35;pointer-events:none;
+}
+
+.hero-content{
+  position:relative;z-index:3;
+  padding-top:32vw;
+}
+@media(min-width:601px){.hero-content{padding-top:16vw}}
+
+.hero-eyebrow{
+  display:flex;align-items:center;
+  gap:2vw;margin-bottom:4vw;
+}
+@media(min-width:601px){.hero-eyebrow{gap:.8vw;margin-bottom:2vw}}
+.hero-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--c-sand);flex-shrink:0;display:block;
+}
+.hero-eyebrow-text{
+  font-size:var(--t-sm);font-weight:400;color:var(--c-sand);
+}
+
+.hero-title{
+  font-size:var(--t-h0);line-height:var(--lh-h0);
+  letter-spacing:var(--ls-h0);font-weight:300;
+  display:flex;flex-direction:column;
+  margin:0 0 8vw;
+  transform:translateX(-1vw);
+}
+@media(min-width:601px){.hero-title{margin:0 0 4vw}}
+/* Prevent text-cursor & selection on big hero headline */
+.hero-title{user-select:none}
+
+.hero-bottom{
+  display:flex;flex-direction:column;gap:8vw;padding-bottom:16vw;
+}
+@media(min-width:601px){
+  .hero-bottom{
+    display:grid;grid-template-columns:repeat(12,1fr);
+    column-gap:2.22vw;gap:0;padding-bottom:8vw;align-items:end;
+  }
+}
+.hero-desc{
+  font-size:var(--t-h4);line-height:var(--lh-h4);
+  font-weight:300;color:var(--c-light-grey);max-width:84vw;
+}
+@media(min-width:601px){.hero-desc{grid-column:1/6;max-width:none}}
+.hero-scroll{
+  font-size:var(--t-sm);font-weight:300;
+  color:hsla(0,0%,100%,.5);
+}
+@media(min-width:601px){.hero-scroll{grid-column:10/13;text-align:right}}
+.hero-line{position:absolute;bottom:0;left:0;right:0;height:1px;background:hsla(0,0%,100%,.08);z-index:3}
+
+/* ══════════════════════════════════════════════════════
+   MARQUEE
+══════════════════════════════════════════════════════ */
+.marquee{background:var(--c-dark);overflow:hidden;padding:7vw 0;border-top:1px solid hsla(0,0%,100%,.06)}
+@media(min-width:601px){.marquee{padding:2.5vw 0}}
+/* will-change promotes marquee to its own GPU layer — no repaint on scroll */
+.marquee-track{display:flex;width:max-content;animation:marqueeMove 22s linear infinite;will-change:transform}
+@keyframes marqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.m-item{font-size:var(--t-h2);line-height:var(--lh-h2);font-weight:300;letter-spacing:-.03em;white-space:nowrap;color:var(--c-sand);padding-right:7vw}
+.m-sep{font-size:var(--t-h2);line-height:var(--lh-h2);font-weight:300;color:var(--c-sand-60);padding-right:7vw}
+@media(min-width:601px){.m-item,.m-sep{padding-right:3vw}}
+
+/* ══════════════════════════════════════════════════════
+   LABEL TAG
+══════════════════════════════════════════════════════ */
+.label-tag{
+  display:inline-flex;align-items:center;
+  gap:1.5vw;margin-bottom:5vw;
+  font-size:var(--t-sm);font-weight:400;line-height:var(--lh-sm);
+}
+@media(min-width:601px){.label-tag{gap:.7vw;margin-bottom:2.5vw}}
+.label-star{width:3.2vw;height:3.2vw;flex-shrink:0}
+@media(min-width:601px){.label-star{width:.83vw;height:.83vw}}
+
+/* ══════════════════════════════════════════════════════
+   CTA LINK
+══════════════════════════════════════════════════════ */
+.cta{display:inline-flex;align-items:center;gap:2vw;font-size:var(--t-cta);line-height:var(--lh-cta);font-weight:300;position:relative}
+@media(min-width:601px){.cta{gap:.7vw}}
+.cta-lbl{position:relative;padding-bottom:.1vw}
+.cta-border{position:absolute;bottom:0;left:0;right:0;height:1px;background:currentColor;transform-origin:right;transition:transform .5s cubic-bezier(1,0,0,1)}
+.cta:hover .cta-border{transform:scaleX(0)}
+.cta-arr{width:2.5vw;height:2.5vw;transition:transform .3s}
+@media(min-width:601px){.cta-arr{width:.9vw;height:.9vw}}
+.cta:hover .cta-arr{transform:translate(2px,-2px)}
+
+/* ══════════════════════════════════════════════════════
+   SERVICES
+══════════════════════════════════════════════════════ */
+.services{background:var(--c-white);color:var(--c-dark);padding:20vw 0}
+@media(min-width:601px){.services{padding:11vw 0}}
+
+.svc-header{margin-bottom:10vw}
+@media(min-width:601px){
+  .svc-header{display:grid;grid-template-columns:repeat(12,1fr);column-gap:2.22vw;margin-bottom:5vw;align-items:end}
+}
+.svc-title{
+  font-size:var(--t-h1);line-height:var(--lh-h1);
+  letter-spacing:var(--ls-h1);font-weight:300;
+  display:flex;flex-direction:column;margin:5vw 0;
+}
+@media(min-width:601px){.svc-title{grid-column:1/13;margin:0}}
+.svc-body{font-size:var(--t-h4);line-height:var(--lh-h4);font-weight:300;color:var(--c-dark-60)}
+@media(min-width:601px){.svc-body{grid-column:8/13;align-self:end}}
+
+.svc-grid{display:flex;flex-direction:column;gap:2px}
+@media(min-width:601px){.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}}
+
+.svc-card{
+  background:var(--c-off-white);
+  padding:10vw 8vw;
+  display:flex;flex-direction:column;gap:5vw;
+  transition:
+    background  .55s cubic-bezier(.4,0,.2,1),
+    color       .55s cubic-bezier(.4,0,.2,1),
+    transform   .45s cubic-bezier(.4,0,.2,1),
+    box-shadow  .45s cubic-bezier(.4,0,.2,1);
+}
+@media(min-width:601px){.svc-card{padding:4vw 3vw;gap:2vw;min-height:54vw}}
+@media(hover:hover){
+  .svc-card:hover{
+    background:var(--c-dark);
+    color:var(--c-white);
+    transform:translateY(-6px);
+    box-shadow:0 24px 48px rgba(13,14,19,.4);
+  }
+}
+
+.svc-num{
+  font-size:var(--t-sm);font-weight:400;color:var(--c-dark-40);
+  transition:color .55s cubic-bezier(.4,0,.2,1);
+}
+@media(hover:hover){.svc-card:hover .svc-num{color:var(--c-sand-60)}}
+
+.svc-icon{
+  width:14vw;height:14vw;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(200,168,130,.12);color:var(--c-accent);flex-shrink:0;
+}
+@media(min-width:601px){.svc-icon{width:4vw;height:4vw}}
+.svc-icon svg{width:50%;height:50%}
+
+.svc-name{
+  font-size:var(--t-h2);line-height:var(--lh-h2);
+  font-weight:300;letter-spacing:-.03em;margin-top:auto;
+}
+.svc-desc{
+  font-size:var(--t-p);line-height:var(--lh-p);font-weight:300;color:var(--c-dark-60);
+  transition:color .55s cubic-bezier(.4,0,.2,1);
+}
+@media(hover:hover){.svc-card:hover .svc-desc{color:var(--c-sand-60)}}
+
+.svc-tags{display:flex;flex-wrap:wrap;gap:2vw}
+@media(min-width:601px){.svc-tags{gap:.5vw}}
+.svc-tag{
+  font-size:var(--t-sm);padding:1.5vw 3vw;
+  border:1px solid var(--c-dark-40);border-radius:100px;
+  font-weight:400;
+  transition:border-color .55s cubic-bezier(.4,0,.2,1),
+             color         .55s cubic-bezier(.4,0,.2,1),
+             background    .55s cubic-bezier(.4,0,.2,1);
+}
+@media(min-width:601px){.svc-tag{padding:.4vw .9vw}}
+@media(hover:hover){.svc-card:hover .svc-tag{border-color:var(--c-sand-60);color:var(--c-sand)}}
+
+/* ══════════════════════════════════════════════════════
+   ABOUT
+══════════════════════════════════════════════════════ */
+.about{background:var(--c-dark);color:var(--c-white);padding:20vw 0}
+@media(min-width:601px){.about{padding:11vw 0}}
+
+.about-inner{display:flex;flex-direction:column;gap:12vw}
+@media(min-width:601px){
+  .about-inner{display:grid;grid-template-columns:repeat(12,1fr);column-gap:2.22vw;gap:0;align-items:start}
+}
+.about-text{}
+@media(min-width:601px){.about-text{grid-column:1/7}}
+
+.about-title{
+  font-size:var(--t-h1);line-height:var(--lh-h1);
+  letter-spacing:var(--ls-h1);font-weight:300;
+  display:flex;flex-direction:column;margin:5vw 0 8vw;
+}
+@media(min-width:601px){.about-title{margin:2.5vw 0 3.5vw}}
+.about-body{font-size:var(--t-h4);line-height:var(--lh-h4);font-weight:300;color:var(--c-light-grey);margin-bottom:8vw}
+@media(min-width:601px){.about-body{margin-bottom:4vw}}
+
+.team{display:flex;flex-direction:column;gap:3vw}
+@media(min-width:601px){.team{grid-column:8/13;gap:1.5vw}}
+
+.team-card{
+  background:var(--c-mid);padding:8vw;
+  display:flex;flex-direction:column;gap:3vw;
+  border:1px solid hsla(0,0%,100%,.06);
+}
+@media(min-width:601px){.team-card{padding:2.5vw;gap:1vw}}
+.team-avatar{
+  width:16vw;height:16vw;border-radius:50%;
+  background:var(--c-sand);display:flex;align-items:center;justify-content:center;
+  font-size:6vw;font-weight:400;color:var(--c-dark);
+}
+@media(min-width:601px){.team-avatar{width:4vw;height:4vw;font-size:1.5vw}}
+.team-name{font-size:var(--t-h4);line-height:var(--lh-h4);font-weight:400;letter-spacing:-.02em}
+.team-role{font-size:var(--t-sm);font-weight:300;color:var(--c-sand)}
+.team-skills{font-size:var(--t-sm);font-weight:300;color:rgba(255,255,255,.4);line-height:1.8}
+
+/* ══════════════════════════════════════════════════════
+   PROCESS
+══════════════════════════════════════════════════════ */
+.process{background:var(--c-off-white);color:var(--c-dark);padding:20vw 0}
+@media(min-width:601px){.process{padding:11vw 0}}
+
+.proc-title{
+  font-size:var(--t-h1);line-height:var(--lh-h1);
+  letter-spacing:var(--ls-h1);font-weight:300;
+  display:flex;flex-direction:column;margin:5vw 0 12vw;
+}
+@media(min-width:601px){.proc-title{margin:2.5vw 0 6vw}}
+
+.proc-steps{display:flex;flex-direction:column}
+@media(min-width:601px){.proc-steps{display:grid;grid-template-columns:repeat(4,1fr);column-gap:2.22vw}}
+
+.proc-step{padding:8vw 0;border-top:1px solid var(--c-dark-40);display:flex;flex-direction:column;gap:3vw}
+@media(min-width:601px){.proc-step{padding:3vw 0;gap:1.5vw}}
+.step-num{font-size:var(--t-sm);font-weight:400;color:var(--c-dark-40)}
+.step-name{font-size:var(--t-h2);line-height:var(--lh-h2);font-weight:300;letter-spacing:-.03em}
+.step-desc{font-size:var(--t-p);line-height:var(--lh-p);font-weight:300;color:var(--c-dark-60)}
+
+/* ══════════════════════════════════════════════════════
+   CONTACT
+══════════════════════════════════════════════════════ */
+.contact{background:var(--c-dark);color:var(--c-sand);padding:20vw 0 0}
+@media(min-width:601px){.contact{padding:12vw 0 0}}
+
+.contact-inner{display:flex;flex-direction:column;gap:12vw}
+@media(min-width:601px){
+  .contact-inner{display:grid;grid-template-columns:repeat(12,1fr);column-gap:2.22vw;gap:0}
+}
+.contact-left{}
+@media(min-width:601px){.contact-left{grid-column:1/6}}
+
+.contact-title{
+  font-size:var(--t-h1);line-height:var(--lh-h1);
+  letter-spacing:var(--ls-h1);font-weight:300;
+  display:flex;flex-direction:column;margin:5vw 0 8vw;
+}
+@media(min-width:601px){.contact-title{margin:2.5vw 0}}
+.contact-body{font-size:var(--t-h4);line-height:var(--lh-h4);font-weight:300;color:var(--c-sand-60);margin-bottom:8vw}
+@media(min-width:601px){.contact-body{margin-bottom:4vw}}
+.contact-links{display:flex;flex-direction:column;gap:3vw}
+@media(min-width:601px){.contact-links{gap:1.2vw}}
+
+.contact-right{}
+@media(min-width:601px){.contact-right{grid-column:8/13;padding-top:9vw}}
+
+.form{display:flex;flex-direction:column;gap:4vw}
+@media(min-width:601px){.form{gap:1.5vw}}
+.form-field{display:flex;flex-direction:column;gap:2vw;border-bottom:1px solid var(--c-sand-60);padding-bottom:4vw}
+@media(min-width:601px){.form-field{gap:.5vw;padding-bottom:1.5vw}}
+.form-label{font-size:var(--t-sm);font-weight:400;color:var(--c-sand-60)}
+.form-input{
+  background:transparent;border:none;outline:none;
+  font-family:var(--font);font-size:var(--t-h4);font-weight:300;
+  color:var(--c-sand);padding:0;resize:none;
+  -webkit-appearance:none;
+}
+.form-input::placeholder{color:hsla(28,37%,81%,.3)}
+.form-submit{margin-top:4vw}
+@media(min-width:601px){.form-submit{margin-top:2vw}}
+
+/* ══════════════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════════════ */
+.footer{background:var(--c-dark);color:var(--c-sand);padding:12vw 0 8vw;border-top:1px solid hsla(28,37%,81%,.1)}
+@media(min-width:601px){.footer{padding:4vw 0 3vw}}
+
+.footer-inner{display:grid;grid-template-columns:1fr 1fr;gap:8vw}
+@media(min-width:601px){.footer-inner{grid-template-columns:repeat(12,1fr);column-gap:2.22vw;gap:0;align-items:end}}
+
+.footer-brand{grid-column:1/3}
+@media(min-width:601px){.footer-brand{grid-column:1/4}}
+.footer-brand-name{font-size:var(--t-h4);line-height:var(--lh-h4);font-weight:300;letter-spacing:-.02em;margin-bottom:2vw}
+@media(min-width:601px){.footer-brand-name{margin-bottom:.7vw}}
+.footer-brand-sub{font-size:var(--t-sm);font-weight:300;color:var(--c-sand-60)}
+
+.f-nav{grid-column:1/2}
+@media(min-width:601px){.f-nav{grid-column:5/8}}
+.f-contact{grid-column:2/3}
+@media(min-width:601px){.f-contact{grid-column:9/12}}
+.f-col-title{font-size:var(--t-sm);font-weight:400;color:var(--c-sand-60);margin-bottom:3vw}
+@media(min-width:601px){.f-col-title{margin-bottom:1.2vw}}
+.f-list{display:flex;flex-direction:column;gap:2vw}
+@media(min-width:601px){.f-list{gap:.7vw}}
+.f-link{font-size:var(--t-sm);font-weight:300;position:relative}
+.f-link::after{content:'';position:absolute;bottom:-1px;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(1,0,0,1)}
+.f-link:hover::after{transform:scaleX(1);transform-origin:left}
+
+.footer-bottom{
+  grid-column:1/3;margin-top:8vw;padding-top:4vw;
+  border-top:1px solid hsla(28,37%,81%,.1);
+  display:flex;justify-content:space-between;align-items:center;gap:4vw;
+}
+@media(min-width:601px){.footer-bottom{grid-column:1/13;margin-top:3vw;padding-top:2vw;gap:0}}
+.footer-copy{font-size:var(--t-sm);font-weight:300;color:var(--c-sand-60)}
+
+/* ══════════════════════════════════════════════════════
+   SCROLL REVEAL
+   will-change set/cleared by JS (IntersectionObserver lifecycle)
+   so GPU layers are only allocated during the transition window.
+══════════════════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}
+.d2{transition-delay:.2s}
+.d3{transition-delay:.3s}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader-logo">B&amp;K</div>
+  <div class="preloader-bar" id="pbar"></div>
+</div>
+
+<!-- CURSOR: outer = position anchor (rAF transform), inner = scale (CSS transition) -->
+<div class="cursor" id="cursor"><div class="cursor-dot"></div></div>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mob-menu">
+  <button class="mob-close" id="mob-close">Schließen ✕</button>
+  <nav class="mob-links">
+    <a href="#services" class="mob-link" onclick="closeMenu()">Services</a>
+    <a href="#about"    class="mob-link" onclick="closeMenu()">Über uns</a>
+    <a href="#process"  class="mob-link" onclick="closeMenu()">Prozess</a>
+    <a href="#contact"  class="mob-link" onclick="closeMenu()">Kontakt</a>
+  </nav>
+</div>
+
+<!-- NAV -->
+<nav class="nav is-light" id="main-nav">
+  <a href="#" class="nav-logo">Boran &amp; Kayra</a>
+  <ul class="nav-links">
+    <li><a href="#services" class="nav-link">Services</a></li>
+    <li><a href="#about"    class="nav-link">Über uns</a></li>
+    <li><a href="#process"  class="nav-link">Prozess</a></li>
+    <li><a href="#contact"  class="nav-link">Kontakt</a></li>
+  </ul>
+  <button class="nav-burger" id="burger">Menu</button>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero" id="hero">
+  <!-- BackgroundPaths — two mirrored SVG layers filled by JS -->
+  <div class="hero-paths">
+    <svg id="bp-a" viewBox="0 0 696 316" fill="none" preserveAspectRatio="xMidYMid slice"></svg>
+    <svg id="bp-b" viewBox="0 0 696 316" fill="none" preserveAspectRatio="xMidYMid slice"></svg>
+  </div>
+  <div class="hero-grain"></div>
+
+  <div class="hero-content container">
+    <div class="hero-eyebrow">
+      <span class="hero-dot"></span>
+      <span class="hero-eyebrow-text">Digitales Duo aus Deutschland</span>
+    </div>
+
+    <h1 class="hero-title">
+      <div class="title-mask"><div class="title-line">Digital.</div></div>
+      <div class="title-mask"><div class="title-line">Fokussiert.</div></div>
+      <div class="title-mask"><div class="title-line">Wirksam.</div></div>
+    </h1>
+
+    <div class="hero-bottom">
+      <p class="hero-desc">
+        Wir helfen Unternehmen, im digitalen Raum zu wachsen — mit maßgeschneiderten Websites, datengetriebenem SEO und intelligenten KI-Lösungen.
+      </p>
+      <span class="hero-scroll">Scroll to explore ↓</span>
+    </div>
+  </div>
+  <div class="hero-line"></div>
+</header>
+
+<!-- ══════════ MARQUEE ══════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="m-item">SEO</span><span class="m-sep">✦</span>
+    <span class="m-item">Webdesign</span><span class="m-sep">✦</span>
+    <span class="m-item">KI-Rezeptionist</span><span class="m-sep">✦</span>
+    <span class="m-item">Webentwicklung</span><span class="m-sep">✦</span>
+    <span class="m-item">Digitale Strategie</span><span class="m-sep">✦</span>
+    <span class="m-item">SEO</span><span class="m-sep">✦</span>
+    <span class="m-item">Webdesign</span><span class="m-sep">✦</span>
+    <span class="m-item">KI-Rezeptionist</span><span class="m-sep">✦</span>
+    <span class="m-item">Webentwicklung</span><span class="m-sep">✦</span>
+    <span class="m-item">Digitale Strategie</span><span class="m-sep">✦</span>
+  </div>
+</div>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section id="services" class="services">
+  <div class="container">
+    <div class="svc-header">
+      <div class="label-tag reveal">
+        <svg class="label-star" viewBox="0 0 12 12" fill="none"><path d="M7.42 4.57L6.14 0 4.85 4.93 0 6l4.85 1.25L6.14 12l1.19-4.75L12 6 7.42 4.57Z" fill="currentColor"/></svg>
+        Unsere Leistungen
+      </div>
+      <h2 class="svc-title reveal">
+        <div class="title-mask"><div class="title-line">Was wir</div></div>
+        <div class="title-mask"><div class="title-line">anbieten</div></div>
+      </h2>
+      <p class="svc-body reveal d1">Drei Kernleistungen — entwickelt, um dein Unternehmen digital zu stärken.</p>
+    </div>
+    <div class="svc-grid">
+      <!-- SEO -->
+      <div class="svc-card reveal">
+        <span class="svc-num">01</span>
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <h3 class="svc-name">SEO &amp;<br>Sichtbarkeit</h3>
+        <p class="svc-desc">Wir bringen deine Website nachhaltig in die Top-Ergebnisse von Google — organisch und messbar.</p>
+        <div class="svc-tags">
+          <span class="svc-tag">On-Page SEO</span>
+          <span class="svc-tag">Technisches SEO</span>
+          <span class="svc-tag">Local SEO</span>
+          <span class="svc-tag">Keyword Research</span>
+        </div>
+      </div>
+      <!-- WEB -->
+      <div class="svc-card reveal d1">
+        <span class="svc-num">02</span>
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3 class="svc-name">Webdesign &amp;<br>Entwicklung</h3>
+        <p class="svc-desc">Websites, die konvertieren — schnell, responsiv und einzigartig abgestimmt auf deine Marke.</p>
+        <div class="svc-tags">
+          <span class="svc-tag">UI/UX Design</span>
+          <span class="svc-tag">Landing Pages</span>
+          <span class="svc-tag">E-Commerce</span>
+          <span class="svc-tag">Performance</span>
+        </div>
+      </div>
+      <!-- KI -->
+      <div class="svc-card reveal d2">
+        <span class="svc-num">03</span>
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/><path d="M6.5 17.5C7.5 15 9.5 13.5 12 13.5s4.5 1.5 5.5 4"/><circle cx="12" cy="20" r="2"/></svg>
+        </div>
+        <h3 class="svc-name">KI-<br>Rezeptionist</h3>
+        <p class="svc-desc">Dein intelligenter Assistent — 24/7 erreichbar, bucht Termine und qualifiziert Leads automatisch.</p>
+        <div class="svc-tags">
+          <span class="svc-tag">24/7 Verfügbar</span>
+          <span class="svc-tag">Terminbuchung</span>
+          <span class="svc-tag">Mehrsprachig</span>
+          <span class="svc-tag">Custom Training</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about" class="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-text">
+        <div class="label-tag reveal" style="color:var(--c-sand)">
+          <svg class="label-star" viewBox="0 0 12 12" fill="none"><path d="M7.42 4.57L6.14 0 4.85 4.93 0 6l4.85 1.25L6.14 12l1.19-4.75L12 6 7.42 4.57Z" fill="currentColor"/></svg>
+          Über uns
+        </div>
+        <h2 class="about-title reveal">
+          <div class="title-mask"><div class="title-line">Zwei Köpfe.</div></div>
+          <div class="title-mask"><div class="title-line">Eine Vision.</div></div>
+        </h2>
+        <p class="about-body reveal">
+          Boran &amp; Kayra sind ein eingespieltes Freelancer-Duo mit einer gemeinsamen Mission: Unternehmen jeder Größe die digitalen Werkzeuge zu geben, die sie brauchen, um zu wachsen.
+        </p>
+        <a href="#contact" class="cta reveal" style="color:var(--c-sand)">
+          <span class="cta-lbl">Lass uns reden<span class="cta-border"></span></span>
+          <svg class="cta-arr" viewBox="0 0 11 10" fill="none"><path d="M0 5.66V4.3l8.42.015L5.06.96 5.99 0l5 4.97L6.01 9.96 5.07 9l3.36-3.36L0 5.66Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+      <div class="team">
+        <div class="team-card reveal">
+          <div class="team-avatar">B</div>
+          <div class="team-name">Boran</div>
+          <div class="team-role">Web Developer &amp; SEO Strategist</div>
+          <div class="team-skills">Technisches SEO · Webentwicklung · Performance · Conversion Rate</div>
+        </div>
+        <div class="team-card reveal d1">
+          <div class="team-avatar">K</div>
+          <div class="team-name">Kayra</div>
+          <div class="team-role">Designer &amp; KI Spezialist</div>
+          <div class="team-skills">UI/UX Design · KI-Integration · Chatbot Entwicklung · Branding</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROCESS ══════════ -->
+<section id="process" class="process">
+  <div class="container">
+    <div class="label-tag reveal">
+      <svg class="label-star" viewBox="0 0 12 12" fill="none"><path d="M7.42 4.57L6.14 0 4.85 4.93 0 6l4.85 1.25L6.14 12l1.19-4.75L12 6 7.42 4.57Z" fill="currentColor"/></svg>
+      Unser Prozess
+    </div>
+    <h2 class="proc-title reveal">
+      <div class="title-mask"><div class="title-line">So arbeiten</div></div>
+      <div class="title-mask"><div class="title-line">wir mit dir</div></div>
+    </h2>
+    <div class="proc-steps">
+      <div class="proc-step reveal">
+        <span class="step-num">01</span>
+        <h3 class="step-name">Analyse &amp; Ziele</h3>
+        <p class="step-desc">Wir verstehen dein Geschäft und definieren klare, messbare Ziele.</p>
+      </div>
+      <div class="proc-step reveal d1">
+        <span class="step-num">02</span>
+        <h3 class="step-name">Strategie &amp; Konzept</h3>
+        <p class="step-desc">Maßgeschneiderte Strategie auf Basis der Analyse.</p>
+      </div>
+      <div class="proc-step reveal d2">
+        <span class="step-num">03</span>
+        <h3 class="step-name">Design &amp; Entwicklung</h3>
+        <p class="step-desc">Schnelle, iterative Umsetzung — mit dir als Partner.</p>
+      </div>
+      <div class="proc-step reveal d3">
+        <span class="step-num">04</span>
+        <h3 class="step-name">Launch &amp; Wachstum</h3>
+        <p class="step-desc">Begleitung nach dem Start mit Monitoring und Optimierungen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT + FOOTER ══════════ -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <div class="label-tag reveal" style="color:var(--c-sand)">
+          <svg class="label-star" viewBox="0 0 12 12" fill="none"><path d="M7.42 4.57L6.14 0 4.85 4.93 0 6l4.85 1.25L6.14 12l1.19-4.75L12 6 7.42 4.57Z" fill="currentColor"/></svg>
+          Kontakt
+        </div>
+        <h2 class="contact-title reveal">
+          <div class="title-mask"><div class="title-line">Bereit zu</div></div>
+          <div class="title-mask"><div class="title-line">starten?</div></div>
+        </h2>
+        <p class="contact-body reveal">Schreib uns direkt — wir melden uns innerhalb von 24 Stunden.</p>
+        <div class="contact-links reveal">
+          <a href="mailto:hello@boran-kayra.de" class="cta" style="color:var(--c-sand)">
+            <span class="cta-lbl">hello@boran-kayra.de<span class="cta-border"></span></span>
+          </a>
+        </div>
+      </div>
+      <div class="contact-right">
+        <form class="form reveal" onsubmit="handleForm(event)">
+          <div class="form-field">
+            <label class="form-label">Dein Name</label>
+            <input class="form-input" type="text" name="name" placeholder="Max Mustermann" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label">E-Mail</label>
+            <input class="form-input" type="email" name="email" placeholder="max@firma.de" required>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Service</label>
+            <select class="form-input" name="service" style="cursor:pointer">
+              <option value="" disabled selected>Bitte wählen</option>
+              <option>SEO &amp; Sichtbarkeit</option>
+              <option>Webdesign &amp; Entwicklung</option>
+              <option>KI-Rezeptionist</option>
+              <option>Alles davon 🚀</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Nachricht</label>
+            <textarea class="form-input" name="message" rows="3" placeholder="Erzähl uns von deinem Projekt..."></textarea>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="cta" style="color:var(--c-sand)">
+              <span class="cta-lbl">Nachricht senden<span class="cta-border"></span></span>
+              <svg class="cta-arr" viewBox="0 0 11 10" fill="none"><path d="M0 5.66V4.3l8.42.015L5.06.96 5.99 0l5 4.97L6.01 9.96 5.07 9l3.36-3.36L0 5.66Z" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-brand-name">Boran &amp; Kayra</div>
+          <div class="footer-brand-sub">Digital Services</div>
+        </div>
+        <div class="f-nav">
+          <div class="f-col-title">Navigation</div>
+          <ul class="f-list">
+            <li><a href="#services" class="f-link">Services</a></li>
+            <li><a href="#about"    class="f-link">Über uns</a></li>
+            <li><a href="#process"  class="f-link">Prozess</a></li>
+            <li><a href="#contact"  class="f-link">Kontakt</a></li>
+          </ul>
+        </div>
+        <div class="f-contact">
+          <div class="f-col-title">Kontakt</div>
+          <ul class="f-list">
+            <li><a href="mailto:hello@boran-kayra.de" class="f-link">hello@boran-kayra.de</a></li>
+            <li><a href="https://instagram.com" target="_blank" rel="noopener" class="f-link">Instagram</a></li>
+            <li><a href="https://linkedin.com"  target="_blank" rel="noopener" class="f-link">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-copy">© 2025 Boran &amp; Kayra</span>
+          <span class="footer-copy">Made with ♡</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</section>
+
+<script>
+/* ══════ PRELOADER
+   FIX: replaced setInterval+style.width (layout every 110ms) with rAF loop
+   + style.transform=scaleX() — compositor-only, zero layout cost.
+══════ */
+const pbar = document.getElementById('pbar');
+const preloader = document.getElementById('preloader');
+let _prog = 0, _lastTick = 0;
+(function tickPreloader(now) {
+  if (now - _lastTick >= 110) {
+    _lastTick = now;
+    _prog += Math.random() * 28;
+    if (_prog >= 100) {
+      _prog = 100;
+      pbar.style.transform = 'scaleX(1)';
+      setTimeout(() => preloader.classList.add('done'), 280);
+      return; /* stop loop */
+    }
+    pbar.style.transform = `scaleX(${_prog / 100})`;
+  }
+  requestAnimationFrame(tickPreloader);
+})(0);
+
+/* ══════ CURSOR
+   FIX: two-element design — outer handles translate (rAF, no transition),
+   inner (.cursor-dot) handles scale via CSS class toggle — no width/height
+   layout cost at all. Both properties run on the compositor thread.
+══════ */
+const cur = document.getElementById('cursor');
+let _mx = -100, _my = -100, _cx = -100, _cy = -100;
+const LERP = 0.22;
+
+document.addEventListener('mousemove', e => {
+  if (_cx === -100) { _cx = e.clientX; _cy = e.clientY; } /* jump on first move */
+  _mx = e.clientX; _my = e.clientY;
+}, { passive: true });
+
+(function cursorLoop() {
+  _cx += (_mx - _cx) * LERP;
+  _cy += (_my - _cy) * LERP;
+  cur.style.transform = `translate(${_cx}px,${_cy}px)`;
+  requestAnimationFrame(cursorLoop);
+})();
+
+/* Scale toggle — CSS handles the transition, no JS animation needed */
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.classList.add('big'));
+  el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+});
+
+/* ══════ MOBILE MENU ══════ */
+const mobMenu = document.getElementById('mob-menu');
+document.getElementById('burger').addEventListener('click', () => mobMenu.classList.add('open'));
+document.getElementById('mob-close').addEventListener('click', closeMenu);
+function closeMenu() { mobMenu.classList.remove('open'); }
+
+/* ══════ NAV COLOUR + LOGO HIDE
+   FIX 1: Cache section colors at load time — getComputedStyle() is now
+           called once per section (on load + resize), never on scroll.
+   FIX 2: Cache offsetTop positions; rebuild on resize (debounced 200ms).
+   FIX 3: rAF-gate the scroll handler — one DOM write per frame max.
+   Only window.scrollY is read on the hot scroll path (no forced layout).
+══════ */
+const nav     = document.getElementById('main-nav');
+const navLogo = nav.querySelector('.nav-logo');
+const LIGHT_BGS = new Set(['rgb(255, 255, 255)', 'rgb(248, 248, 248)']);
+
+let _sections = [];
+function buildNavCache() {
+  _sections = Array.from(document.querySelectorAll('header,section,footer')).map(el => ({
+    top:   el.offsetTop,
+    h:     el.offsetHeight,
+    light: LIGHT_BGS.has(getComputedStyle(el).backgroundColor)
+  }));
+}
+buildNavCache();
+
+let _resizeNav;
+window.addEventListener('resize', () => {
+  clearTimeout(_resizeNav);
+  _resizeNav = setTimeout(buildNavCache, 200);
+}, { passive: true });
+
+let _navRaf = false;
+function updateNav() {
+  if (_navRaf) return;
+  _navRaf = true;
+  requestAnimationFrame(() => {
+    _navRaf = false;
+    const y = window.scrollY + 80;
+    let dark = false;
+    for (const s of _sections) {
+      if (y >= s.top && y < s.top + s.h && s.light) { dark = true; break; }
+    }
+    nav.className = 'nav ' + (dark ? 'dark' : 'light');
+    navLogo.classList.toggle('scrolled', window.scrollY > 60);
+  });
+}
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+
+/* ══════ SCROLL REVEAL
+   FIX: will-change lifecycle — set just before the element animates (when
+   the observer fires), cleared 850ms later after the transition finishes.
+   Avoids keeping GPU layers allocated for off-screen elements indefinitely.
+══════ */
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    el.style.willChange = 'transform, opacity'; /* promote layer now */
+    el.classList.add('in');
+    ro.unobserve(el);
+    setTimeout(() => { el.style.willChange = 'auto'; }, 900); /* clear after transition */
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+/* ══════ TITLE LINE ANIMATION
+   FIX: will-change lifecycle — set when the title container enters the
+   viewport, cleared after the longest transition (lines × 0.1s delay + 1s).
+   Batch DOM reads (querySelectorAll) before writes (style mutations) to
+   avoid interleaved layout/style recalcs.
+══════ */
+/* Phase 1: batch all reads, then all writes */
+const _titleLines = Array.from(document.querySelectorAll('.title-line'));
+_titleLines.forEach((line, i) => {
+  line.style.cssText =
+    `will-change:transform,opacity;` +
+    `transform:translateY(110%);opacity:0;` +
+    `transition:transform 1s cubic-bezier(.4,0,.2,1) ${i*0.1}s,` +
+               `opacity .8s ease ${i*0.1}s`;
+});
+
+const to = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const lines = e.target.querySelectorAll('.title-line');
+    const maxDelay = (lines.length - 1) * 100 + 1000 + 50; /* ms to clear will-change */
+    /* batch writes into one rAF */
+    requestAnimationFrame(() => {
+      lines.forEach(l => { l.style.transform = 'translateY(0)'; l.style.opacity = '1'; });
+    });
+    to.unobserve(e.target);
+    setTimeout(() => {
+      lines.forEach(l => { l.style.willChange = 'auto'; });
+    }, maxDelay);
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.hero-title,.svc-title,.about-title,.proc-title,.contact-title').forEach(el => to.observe(el));
+
+/* ══════ FORM ══════ */
+function handleForm(e) {
+  e.preventDefault();
+  const lbl = e.target.querySelector('[type=submit] .cta-lbl');
+  const orig = lbl.firstChild.textContent;
+  lbl.firstChild.textContent = 'Gesendet ✓ ';
+  setTimeout(() => { lbl.firstChild.textContent = orig; }, 3000);
+}
+
+/* ══════ BACKGROUND PATHS (ported from BackgroundPaths React component) ══════
+   Two mirrored sets of 36 cubic-bezier SVG paths.
+   Stroke color: --c-sand (#e0ccbb) on --c-dark (#0d0e13) background.
+   Each path animates stroke-dashoffset (travel) + opacity (pulse).
+   pathLength="1" normalises dash coordinates to 0–1.
+   Matches the framer-motion original: pathOffset [0→1→0], opacity [0.3→0.6→0.3].
+*/
+(function() {
+  const NS = 'http://www.w3.org/2000/svg';
+
+  function addPaths(svgId, position) {
+    const svg = document.getElementById(svgId);
+    if (!svg) return;
+    for (let i = 0; i < 36; i++) {
+      const p = position;
+      /* exact path formula from the React component */
+      const d =
+        `M-${380 - i*5*p} -${189 + i*6}` +
+        `C-${380 - i*5*p} -${189 + i*6} ` +
+        `-${312 - i*5*p} ${216 - i*6} ` +
+        `${152 - i*5*p} ${343 - i*6}` +
+        `C${616 - i*5*p} ${470 - i*6} ` +
+        `${684 - i*5*p} ${875 - i*6} ` +
+        `${684 - i*5*p} ${875 - i*6}`;
+
+      const el = document.createElementNS(NS, 'path');
+      el.setAttribute('d', d);
+      el.setAttribute('pathLength', '1');   /* normalise to 0-1 space */
+      el.setAttribute('fill', 'none');
+      el.setAttribute('stroke', '#e0ccbb'); /* --c-sand */
+      el.setAttribute('stroke-width', String(0.5 + i * 0.03));
+      el.setAttribute('stroke-opacity', String(Math.min(0.1 + i * 0.03, 1)));
+
+      /* CSS animation — mirrors framer-motion transition */
+      const dur   = (20 + Math.random() * 10).toFixed(2) + 's';
+      const delay = (-Math.random() * 20).toFixed(2) + 's'; /* random phase */
+      /* 0.4 visible stroke + 0.6 gap — the segment travels the full path */
+      el.style.strokeDasharray  = '0.4 0.6';
+      el.style.strokeDashoffset = '0.4';
+      el.style.animation = `bgPathFlow ${dur} linear ${delay} infinite`;
+
+      svg.appendChild(el);
+    }
+  }
+
+  addPaths('bp-a',  1);   /* position  1 */
+  addPaths('bp-b', -1);   /* position -1 (mirror) */
+})();
+</script>
+</body>
+</html>
